@@ -1,0 +1,45 @@
+{
+  "name": "claude-code-langcache",
+  "version": "1.0.0",
+  "description": "Semantic caching skill for Claude Code using Redis LangCache",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "skill",
+    "langcache",
+    "redis",
+    "semantic-caching",
+    "llm",
+    "ai",
+    "cache"
+  ],
+  "homepage": "https://github.com/manvinder01/claude-code-langcache#readme",
+  "bugs": {
+    "url": "https://github.com/manvinder01/claude-code-langcache/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manvinder01/claude-code-langcache.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Manvinder Singh"
+  },
+  "files": [
+    "skills/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "claude-code": {
+    "type": "skill",
+    "skills": ["langcache"],
+    "installPath": "skills/"
+  }
+}

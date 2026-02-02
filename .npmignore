@@ -1,0 +1,4 @@
+.github/
+.gitignore
+*.tgz
+.DS_Store

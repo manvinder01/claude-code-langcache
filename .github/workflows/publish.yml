@@ -1,0 +1,62 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (e.g., 1.0.1)'
+        required: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify package
+        run: |
+          npm pack --dry-run
+          echo "Package contents:"
+          tar -tzf *.tgz || true
+
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test postinstall script
+        run: node scripts/postinstall.js
+
+      - name: Verify skill structure
+        run: |
+          test -f skills/langcache/SKILL.md
+          test -f skills/langcache/scripts/langcache.sh
+          test -f skills/langcache/references/api-reference.md
+          test -f skills/langcache/examples/agent-integration.py
+          echo "✓ All required files present"
+
+      - name: Test CLI help
+        run: |
+          chmod +x skills/langcache/scripts/langcache.sh
+          skills/langcache/scripts/langcache.sh help
