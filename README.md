@@ -19,11 +19,20 @@ Reduce LLM costs and latency by caching responses for semantically similar queri
 
 ## Installation
 
+### Via npm (Recommended)
+
 ```bash
 npm install -g claude-code-langcache
 ```
 
 The skill will be automatically installed to `~/.claude/skills/langcache/`
+
+### Via Git
+
+```bash
+git clone https://github.com/manvinder01/claude-code-langcache.git /tmp/claude-code-langcache
+cp -r /tmp/claude-code-langcache/skills/langcache ~/.claude/skills/
+```
 
 ## Configuration
 

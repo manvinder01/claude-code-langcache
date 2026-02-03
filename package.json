@@ -1,6 +1,6 @@
 {
   "name": "claude-code-langcache",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Semantic caching skill for Claude Code using Redis LangCache",
   "keywords": [
     "claude-code",
